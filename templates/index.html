@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 3: Privacy Redaction Tool</title>
+    <style>
+       
+        body { 
+            font-family: 'Consolas', 'Courier New', monospace; 
+            text-align: center; 
+            background-color: #121212; 
+            color: #00ff99; 
+            padding: 40px 20px; 
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        
+        h1 { 
+            color: #00ccff; 
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(0, 204, 255, 0.7); 
+            margin-bottom: 5px;
+        }
+        p {
+            font-size: 1.1em;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+        h3 {
+            color: #ff9900; 
+            text-shadow: 0 0 5px rgba(255, 153, 0, 0.5);
+            margin-top: 0;
+            padding-bottom: 10px;
+        }
+        
+      
+        .container { 
+            display: flex; 
+            justify-content: center; 
+            gap: 50px;
+            flex-wrap: wrap; 
+            margin-top: 50px; 
+        }
+        
+        
+        .image-box { 
+            background: rgba(30, 30, 30, 0.8); 
+            padding: 25px; 
+            border-radius: 15px; 
+            border: 2px solid #00ccff; 
+            box-shadow: 0 0 20px rgba(0, 204, 255, 0.3); 
+            transition: all 0.4s ease-in-out;
+            width: 45%; 
+            min-width: 300px;
+            max-width: 500px; 
+        }
+        .image-box:hover {
+            background: #222;
+            box-shadow: 0 0 30px rgba(0, 255, 153, 0.8);
+            transform: scale(1.02);
+        }
+        
+       
+        img { 
+            max-width: 100%; 
+            height: auto; 
+            border-radius: 8px; 
+            border: 1px solid #00ff99; 
+            box-shadow: inset 0 0 8px rgba(0, 255, 153, 0.5);
+            display: block; 
+        }
+        
+        
+        input[type="submit"] {
+            background-color: #d9534f; 
+            color: #fff; 
+            padding: 20px 40px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 22px; 
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px #d9534f, 0 5px #a83d3a; 
+            transition: all 0.15s ease-in-out;
+            border-bottom: 5px solid #a83d3a;
+            margin-bottom: 20px; 
+        }
+        input[type="submit"]:hover { 
+            background-color: #c9302c; 
+            box-shadow: 0 0 25px #ff0000; 
+        }
+        input[type="submit"]:active {
+            transform: translateY(5px); 
+            box-shadow: 0 0 5px #d9534f, 0 0 #a83d3a;
+            border-bottom: 0px solid #a83d3a;
+        }
+
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            .image-box {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Privacy Redaction System</h1>
+    
+    <p>Detects sensitive objects using multi-scale template matching and applies a Gaussian blur for privacy.</p>
+
+    
+    <form method="POST">
+        <input type="submit" value="Run Auto-Redaction">
+    </form>
+
+    <div class="container">
+        
+        {% if original %}
+        <div class="image-box">
+            <h3>Original Scene</h3>
+           
+            <img src="{{ original }}" alt="Original Scene Image">
+        </div>
+        {% endif %}
+        
+        
+        {% if processed %}
+        <div class="image-box">
+            <h3>Processed (Blurred)</h3>
+            
+            <img src="{{ processed }}" alt="Redacted Scene Image">
+        </div>
+        {% endif %}
+
+      
+        {% if not original and not processed %}
+        <div class="image-box" style="width: 80%; border-color: #ff0000; box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);">
+            <h3>System Status</h3>
+            <p style="color: #ff6666;">
+                <b style="font-size: 1.2em;">INFO:</b> The source scene image is being checked in the 'dataset' folder. Please ensure 'test_scene.jpg' exists and press 'Run Auto-Redaction'.
+            </p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
